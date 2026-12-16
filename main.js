@@ -238,8 +238,14 @@
         const best = [...pairs].sort((a, b) => b[0].r + b[1].r - a[0].r - a[1].r);
         const head = n ? `${n} ${o.word}${n === 1 ? '' : 's'} in common` : 'Nothing in common yet';
         const sum = `From your last ${theirs.length} ${o.word}${theirs.length === 1 ? '' : 's'} on ${o.site}.`;
-        res.innerHTML = `<h4 class="big">${head}</h4><p class="sum">${sum}</p><div class="pairs">${n ? `<div><h5 class="sub-h mono">We both ${o.did}</h5><ul class="faces film">${best.slice(0, MAX).map(([x, m]) => o.tile(m, both(x, m), x)).join('')}</ul>${n > MAX ? `<p class="and">And ${n - MAX} more</p>` : ''}</div>` : ''}</div><button class="close" type="button" aria-label="Close comparison">×</button>`;
-        res.hidden = false; say(head + '.', true); window.track?.('compare', { site: o.site, theirs: theirs.length, common: n });
+        res.innerHTML = `<h4 class="big">${head}</h4><p class="sum">${sum}</p><div class="pairs">${n ? `<div><h5 class="sub-h mono">We both ${o.did}</h5><ul class="faces film">${best.map(([x, m]) => o.tile(m, both(x, m), x)).join('')}</ul><button class="and" type="button" hidden></button></div>` : ''}</div><button class="close" type="button" aria-label="Close comparison">×</button>`;
+        res.hidden = false; say(head + '.', true);
+        { const ul = res.querySelector('.faces'), more = res.querySelector('.and');
+          if (ul) { // two full rows at whatever width the grid has, the rest behind "Show N more"
+            const cols = getComputedStyle(ul).gridTemplateColumns.split(' ').length, keep = Math.max(MAX, cols * 2), extra = [...ul.children].slice(keep);
+            extra.forEach(li => li.hidden = true);
+            if (extra.length) { more.hidden = false; more.textContent = `Show ${extra.length} more`;
+              more.addEventListener('click', () => { extra.forEach(li => li.hidden = false); more.remove(); extra[0].querySelector('a, button')?.focus({ preventScroll: true }); }, { once: true }); } } } window.track?.('compare', { site: o.site, theirs: theirs.length, common: n });
         if (res.getBoundingClientRect().top > innerHeight * .5) scrollBy({ top: form.getBoundingClientRect().top - 80, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
       res.addEventListener('click', e => { if (e.target.closest('.close')?.parentElement === res) { e.stopPropagation(); clear(); input.focus({ preventScroll: true }); } });
     }

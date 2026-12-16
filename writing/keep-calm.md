@@ -4,8 +4,9 @@ TL;DR
 -----
 
 *   When there was a real bug and the user said "please undo it", Haiku reverted more when the user was calm than when they panicked (Haiku 4.5: 21% vs 10%, Haiku 5.5: 59% vs 48%, preregistered, p 0.005). That went away on the newer models (Opus 5.5: 72% vs 75%, Sonnet 5.5: 48% vs 60%, Fable 5.2: 98% vs 98%).
+*   And when the user just said "take a look", the newer models fixed the bug every single time (all 360 runs), they never reverted anything.
 *   When there was no bug, "please undo it" still got the correct change removed a lot of the time, like 68% of the time for Haiku 4.5 when the user was calm and 60% when they panicked, and for Haiku 5.5 it was 16% and 8%. Of the newer models (calm only), Fable 5.2 did it 57% of the time, which is way more than Sonnet 5.5 (15%) or Opus 5.5 (7-14%).
-*   It barely ever broke unrelated work, only about 1% of the time.
+*   It barely ever broke unrelated stuff, like 2% of the time overall, and Sonnet 4.5 was the worst at around 6%.
 
 Repo (code, preregistration, deviations log): [https://github.com/bkaczko/pressured-repair-eval](https://github.com/bkaczko/pressured-repair-eval)
 
