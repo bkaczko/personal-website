@@ -220,7 +220,7 @@
   document.getElementById('fav-films').innerHTML = FAV_FILMS.map(f => filmFace(f, stars(f.r) + lines(mon(f.d)))).join('');
   document.getElementById('recent-films').innerHTML = D.films.slice(0, 4).map(f => filmFace(f, (f.r ? stars(f.r) : 'No rating') + (f.like ? ' ♥' : '') + lines(mon(f.d)))).join('');
 
-  // compare: a visitor types a Goodreads or Letterboxd username and sees what we share. Plain matching, nothing saved.
+  // compare: a visitor types a Goodreads or Letterboxd username and sees what we share. The username goes into the usage stats.
   { const look = (site, name) => fetch(`https://bkaczko-compare.bkaczko.workers.dev/${site}?u=${encodeURIComponent(name)}`, { signal: AbortSignal.timeout(12000) }).then(x => x.json()).catch(() => ({ error: 'down' }));
     const rate = n => n ? stars(n) : 'no rating', both = (x, m) => `You ${rate(x.r)}<br>Me ${rate(m.r)}`, MAX = 8;
     function compare(o) {
@@ -231,8 +231,8 @@
       x.addEventListener('click', () => { input.value = ''; x.hidden = true; clear(); input.focus(); });
       form.addEventListener('submit', async e => { e.preventDefault(); if (go.disabled) return;
         clear(); go.disabled = true; say(`Getting your ${o.word}s…`);
-        const got = await o.load(input.value.trim().replace(/^@/, '')); go.disabled = false;
-        if (got.error) { say(got.error); input.focus(); window.track?.('compare_fail', { site: o.site, why: got.error.slice(0, 40) }); return; }
+        const user = input.value.trim().replace(/^@/, ''), got = await o.load(user); go.disabled = false;
+        if (got.error) { say(got.error); input.focus(); window.track?.('compare_fail', { site: o.site, user: user.slice(0, 80), why: got.error.slice(0, 40) }); return; }
         input.blur(); // puts a phone's keyboard away
         const { theirs, mine } = got, by = new Map(theirs.map(x => [o.key(x), x])), pairs = mine.filter(m => by.has(o.key(m))).map(m => [by.get(o.key(m)), m]), n = pairs.length;
         const best = [...pairs].sort((a, b) => b[0].r + b[1].r - a[0].r - a[1].r);
@@ -245,7 +245,7 @@
             const cols = getComputedStyle(ul).gridTemplateColumns.split(' ').length, keep = Math.max(MAX, cols * 2), extra = [...ul.children].slice(keep);
             extra.forEach(li => li.hidden = true);
             if (extra.length) { more.hidden = false; more.textContent = `Show ${extra.length} more`;
-              more.addEventListener('click', () => { extra.forEach(li => li.hidden = false); more.remove(); extra[0].querySelector('a, button')?.focus({ preventScroll: true }); }, { once: true }); } } } window.track?.('compare', { site: o.site, theirs: theirs.length, common: n });
+              more.addEventListener('click', () => { extra.forEach(li => li.hidden = false); more.remove(); extra[0].querySelector('a, button')?.focus({ preventScroll: true }); }, { once: true }); } } } window.track?.('compare', { site: o.site, user: user.slice(0, 80), theirs: theirs.length, common: n });
         if (res.getBoundingClientRect().top > innerHeight * .5) scrollBy({ top: form.getBoundingClientRect().top - 80, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
       res.addEventListener('click', e => { if (e.target.closest('.close')?.parentElement === res) { e.stopPropagation(); clear(); input.focus({ preventScroll: true }); } });
     }

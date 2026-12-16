@@ -1,7 +1,7 @@
 // The site's small helper on Cloudflare:
 //   /goodreads?u=name   -> { id } for a public Goodreads username
 //   /letterboxd?u=name  -> { films } from a public Letterboxd RSS feed (last 50)
-//   /e (POST)           -> one anonymous usage event from track.js, saved to D1
+//   /e (POST)           -> one usage event from track.js, saved to D1 with Cloudflare's city, region and network for the request
 // Fixed hosts, checked names. Visitor IPs are used only to rate-limit and are never stored.
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; personal-site)' };
 const NAME = /^[A-Za-z0-9_][A-Za-z0-9_.-]{0,39}$/;
@@ -24,12 +24,13 @@ export default { async fetch(req, env) {
     const t = await req.text(); if (t.length > 4000) return empty(413);
     let e; try { e = JSON.parse(t); } catch { return empty(400); }
     const data = JSON.stringify(e.data || {}), str = (v, n) => String(v ?? '').slice(0, n);
-    if (!/^[a-z_]{1,20}$/.test(e.type || '') || !/^[a-z0-9]{4,12}$/.test(e.sid || '') || data.length > 1500) return empty(400); // too long is refused, never cut: cut JSON breaks the stats
+    if (!/^[a-z_]{1,20}$/.test(e.type || '') || !/^[a-z0-9]{4,12}$/.test(e.sid || '') || (e.vid && !/^[a-z0-9]{4,16}$/.test(e.vid)) || data.length > 1500) return empty(400); // too long is refused, never cut: cut JSON breaks the stats
     const ua = req.headers.get('user-agent') || '', device = /iPad|Tablet/i.test(ua) ? 'tablet' : /Mobi|Android|iPhone/i.test(ua) ? 'phone' : 'desktop';
     const bot = /bot|crawl|spider|headless|preview|fetch/i.test(ua) ? 1 : 0;
     try {
-      await env.DB.prepare('INSERT INTO events (ts, sid, type, page, data, w, dark, dev, country, device, bot) VALUES (?,?,?,?,?,?,?,?,?,?,?)')
-        .bind(Date.now(), e.sid, e.type, str(e.page, 80), data, +e.w || 0, e.dark ? 1 : 0, e.dev ? 1 : 0, str(req.cf?.country, 2), device, bot).run();
+      await env.DB.prepare('INSERT INTO events (ts, sid, type, page, data, w, dark, dev, country, device, bot, city, region, org, vid) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
+        .bind(Date.now(), e.sid, e.type, str(e.page, 80), data, +e.w || 0, e.dark ? 1 : 0, e.dev ? 1 : 0, str(req.cf?.country, 2), device, bot,
+          str(req.cf?.city, 60), str(req.cf?.region, 60), str(req.cf?.asOrganization, 80), e.vid || null).run(); // org: the network, e.g. a company, university or home ISP
     } catch { return empty(503); }
     return empty(204);
   }
