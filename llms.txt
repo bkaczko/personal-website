@@ -1,0 +1,35 @@
+# Brogan Kaczkofsky
+
+> Technical Product Manager at Cognex. Personal site, updated Dec 10, 2026.
+
+## Work
+
+- Technical Product Manager, Cognex (Jan 2026 – now): Agentic AI & Product Analytics
+- Associate Product Manager, Cognex (Jun 2024 – Jan 2026): Product Management Development Program
+- Product Management Intern, U.S. Bank (Summer 2023): Elavon Labs Innovation Team
+- Product Management Intern, Cadent (Summer 2022): Demand-Side Platform Team
+- Instructional Aide, University of Michigan (2021 – 2024): EECS 183: Elementary Programming Concepts
+
+## Projects
+
+- [Pressured repair](https://github.com/bkaczko/pressured-repair-eval): An eval of what coding agents do when you blame their last change and ask them to undo it. (Eval · 2026)
+- [Ingot](https://github.com/bkaczko/ingot): An Obsidian plugin for editing spreadsheets and seeing their formulas as a graph. (Plugin · 2026)
+
+## Writing
+
+- [Keep Calm and Carry On: How User Tone Changes What Coding Agents (Un)Do](writing/keep-calm.html). No bug, "please undo it": the correct change was still removed. Haiku 4.5 68%, Haiku 5.5 16%, Sonnet 5.5 15%, Opus 5.5 7–14%, Fable 5.2 57%.
+
+## Hobbies
+
+- Books, current list: https://www.goodreads.com/user/show/166053576
+- Favorite books: The Last of the Wine by Mary Renault (5/5); Stoner by John Williams (5/5); American Psycho by Bret Easton Ellis (5/5); Neuromancer by William Gibson (5/5)
+- Recently watched: The Hunger Games: The Ballad of Songbirds & Snakes (2023), 3/5, Dec 8, 2026; King of Moab (2025), 3/5, Dec 5, 2026; 1917 (2019), 4/5, Nov 27, 2026; HIM (2025), 3/5, Nov 26, 2026; Disclosure Day (2026), 2/5, Nov 24, 2026
+- GitHub: 157 contributions in the past year
+
+## Links
+
+- [GitHub](https://github.com/bkaczko)
+- [LinkedIn](https://linkedin.com/in/bkaczko)
+- [Goodreads](https://www.goodreads.com/user/show/166053576)
+- [Letterboxd](https://letterboxd.com/broganiaa/)
+- [Spotify](https://open.spotify.com/user/8xiggklm1qq7utdfze2ndgx4b)

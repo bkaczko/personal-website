@@ -1,0 +1,61 @@
+# Once a day, and on every push: refresh the data and llms.txt, commit whatever changed, then publish.
+# It publishes this job's folder, not the repo: data/spotify.js is made here and never committed.
+# Two jobs so the one holding the Spotify secrets and doing outside fetches can't deploy, and the deploy job can't push.
+# Actions are pinned to exact commits (version in the comment); Dependabot proposes updates.
+name: Refresh
+on:
+  schedule:
+    - cron: "17 10 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions: {}
+concurrency: refresh
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Refresh
+        run: python3 scripts/refresh.py
+        env:
+          TZ: America/New_York
+          GH_TOKEN: ${{ github.token }}
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+          SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/site.js llms.txt index.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh data"
+            git pull --rebase --autostash && git push
+          fi
+      # Runs even if one source failed above: the page shows the last good data for it
+      - name: Gather the site
+        if: ${{ !cancelled() }}
+        run: |
+          [ -f data/spotify.js ] || echo 'window.SPOTIFY=null;' > data/spotify.js
+          mkdir -p _site/writing
+          cp -r index.html 404.html robots.txt sitemap.xml theme.js camo.js main.js track.js llms.txt data fonts icons img _site/
+          cp writing/*.html _site/writing/
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        if: ${{ !cancelled() }}
+  deploy:
+    needs: build
+    if: ${{ !cancelled() && needs.build.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

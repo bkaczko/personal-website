@@ -1,0 +1,11 @@
+# Spotify's terms: show its data, don't keep copies of it
+data/spotify.js
+
+# Local only
+_site/
+.wrangler/
+node_modules/
+.dev.vars
+_t*
+__pycache__/
+.DS_Store

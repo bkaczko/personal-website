@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.goodreads.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://bkaczko-compare.bkaczko.workers.dev https://openlibrary.org; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brogan Kaczkofsky</title>
+<meta name="description" content="Brogan Kaczkofsky, Technical Product Manager. Work, projects, writing, books and films.">
+<meta name="theme-color" content="#fcf6e9">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Brogan Kaczkofsky", "url": "https://bkaczko.com/", "jobTitle": "Technical Product Manager", "sameAs": ["https://github.com/bkaczko", "https://linkedin.com/in/bkaczko", "https://www.goodreads.com/user/show/166053576", "https://letterboxd.com/broganiaa/"]}</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Brogan Kaczkofsky">
+<meta property="og:description" content="Technical Product Manager. Work, projects, writing, books and films.">
+<meta property="og:image" content="https://bkaczko.com/icons/preview.jpg">
+<meta property="og:image:alt" content="Brogan Kaczkofsky, on a triangle pattern">
+<meta property="og:site_name" content="Brogan Kaczkofsky">
+<meta name="twitter:image" content="https://bkaczko.com/icons/preview.jpg">
+<meta property="og:url" content="https://bkaczko.com/">
+<link rel="canonical" href="https://bkaczko.com/">
+<meta name="twitter:card" content="summary_large_image">
+<script src="theme.js?v=74861eb2d6"></script>
+<noscript><style>.theme, .hero-act { display: none; }</style></noscript>
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css?v=7e7a3fe826">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { color-scheme: light; --ink: #0c0c0c; --paper: #fcf6e9; --mute: #6b665c; --rule: #e2d9c6; --hatch: #e6dccb; --soft: #2b2b29; --l1: #c2b8a5; --board: #2b2a27; --board2: #bdb9ad; --focus: #1a5fff; --hover: #f5edda; }
+  [data-theme="dark"] { color-scheme: dark; --ink: #f2ebdc; --paper: #141311; --mute: #a39c8e; --rule: #34312b; --hatch: #34312b; --soft: #d8d1c2; --l1: #57524a; --board: #4a463e; --board2: #26241f; --focus: #8fb0ff; --hover: #1d1b18; }
+  [data-theme="dark"] .xp img { filter: invert(1); }
+  [data-theme="dark"] .bk { box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
+  .theme { all: unset; cursor: pointer; display: inline-flex; padding: 6px; margin: -6px; } .theme .ic { width: 15px; height: 15px; } .theme .sun, [data-theme="dark"] .theme .moon { display: none; } [data-theme="dark"] .theme .sun { display: block; } .theme:focus-visible { outline: 2px solid var(--ink); }
+  body { background: var(--paper); color: var(--ink); font: 16px/1.55 Archivo, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  .mono { font: 500 12px/1.4 "JetBrains Mono", monospace; letter-spacing: .06em; text-transform: uppercase; }
+
+  /* camo layer: filled by script */
+  .camo { position: relative; background: var(--paper); overflow: hidden; }
+  .camo-canvas { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+  .camo > *:not(.camo-canvas) { position: relative; z-index: 1; }
+  .camo > .top { position: absolute; }
+
+  /* hero */
+  .hero { position: relative; display: flex; flex-direction: column; justify-content: center; padding: 150px 40px 166px; overflow: hidden; }
+  .top { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 22px 40px; }
+  .brand { font-weight: 600; font-size: 15px; }
+  .top nav { display: flex; align-items: center; gap: 24px; }
+  .top .brand, .top nav { display: flex; align-items: center; height: 24px; background: var(--paper); padding: 0 8px; margin: 0 -8px; } /* a solid patch, so the buttons read on the pattern */
+  .top nav a:hover { text-decoration: underline; }
+  .top nav a, .stick nav a { position: relative; top: 1px; } /* sit the small caps on the same baseline as BK */
+  .giant { font-weight: 700; font-stretch: 112%; font-size: clamp(40px, 7vw, 112px); line-height: 1; letter-spacing: -.02em; }
+  .giant span { display: inline-block; margin-left: -.04em; }
+  .btn { border: 1px solid var(--ink); padding: 12px 16px; background: var(--paper); }
+  .btn.dark { background: var(--ink); color: var(--paper); }
+
+
+  .now { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); row-gap: 16px; border-top: 1px solid var(--ink); }
+  .now .item { padding: 16px 16px 0 0; display: flex; flex-direction: column; gap: 8px; }
+  .now .item + .item { padding-left: 16px; border-left: 1px solid var(--rule); }
+  .now .src, .note { color: var(--mute); }
+  .now a.src { display: flex; align-items: center; gap: 8px; min-height: 22px; text-decoration: none; white-space: nowrap; } .now a.src .ic { color: var(--ink); } .now a.src:hover { color: var(--ink); } .now .song .src .ic { width: 21px; height: 21px; }
+  .now .what { font-weight: 600; font-size: 20px; }
+  .note { margin-top: 24px; }
+  @media (max-width: 900px) { .now { grid-template-columns: 1fr 1fr; } .now .item + .item { border-left: 0; padding-left: 0; } }
+  @media (max-width: 360px) { .now { grid-template-columns: 1fr; } }
+
+
+  /* library + films */
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+  .sub-h { color: var(--mute); font-size: 12px; font-weight: 500; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--ink); }
+  .faces { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 104px)); gap: 16px; }
+  .faces button, .faces a { all: unset; cursor: pointer; display: block; }
+  .faces img { width: 100%; aspect-ratio: 2/3; object-fit: cover; display: block; background: #ddd;
+    box-shadow: 0 1px 0 rgba(0,0,0,.08), 0 8px 18px rgba(0,0,0,.14); transition: transform .25s ease, box-shadow .25s ease; }
+  .faces .noimg { aspect-ratio: 2/3; background: var(--hatch); }
+  /* Spotify's rules: whole artwork, 4px corners, their logo in black or white at 70px or wider */
+  .faces.sq img, .faces.sq .noimg { aspect-ratio: 1; object-fit: contain; border-radius: 4px; transition: none; }
+  .now .item.song .meta { text-transform: none; } /* Spotify names as Spotify writes them */
+  .now .meta a { text-decoration: underline; text-underline-offset: 3px; }
+  .now .what a { color: inherit; text-decoration: none; } .now .what a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .now .ex, .faces .cap .ex { color: var(--paper); } .ex { display: inline-block; font: 600 9px/1 Archivo, sans-serif; padding: 2px 4px; border-radius: 2px; background: var(--mute); color: var(--paper); vertical-align: 2px; }
+  .hob { font-size: 18px; max-width: 46ch; margin: 0 0 24px; }
+  .faces .cap { margin-top: 8px; font-size: 12px; line-height: 1.3; }
+  .faces .cap b { font-weight: 600; display: block; }
+  .faces .cap span { color: var(--mute); }
+  .faces :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+  .lib-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; }
+  h2.big { font-size: clamp(28px, 3.6vw, 48px); }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .seg { display: flex; }
+  .seg button { font: inherit; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); padding: 8px 11px; cursor: pointer; margin-left: -1px; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .search input { font: inherit; border: 1px solid var(--ink); background: var(--paper); padding: 8px 10px; width: 180px; text-transform: none; }
+
+  .shelf-scroll + .shelf-scroll { margin-top: 18px; }
+  .shelf-scroll { overflow-x: hidden; border-bottom: 9px solid var(--board); box-shadow: 0 6px 0 -3px var(--board2); padding-top: 30px; scrollbar-width: thin; }
+  .shelf { list-style: none; display: flex; align-items: flex-end; gap: 2px; padding: 0 6px; width: max-content; }
+  .shelf > li { display: flex; align-items: flex-end; }
+  /* one design for every spine: cover color, a thin rule near each end, title from the top, author at the foot */
+  .bk { all: unset; box-sizing: border-box; cursor: pointer; position: relative; overflow: hidden; width: var(--w); height: var(--h); padding: 20px 0; writing-mode: vertical-rl;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; background-color: #d9d6cc; color: var(--ink);
+    background-image: linear-gradient(90deg, rgba(0,0,0,.16), rgba(255,255,255,.08) 18%, rgba(255,255,255,0) 50%, rgba(0,0,0,.14)); box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); transition: transform .2s ease; }
+  .bk::before, .bk::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: currentColor; opacity: .45; }
+  .bk::before { top: 10px; } .bk::after { bottom: 10px; }
+  .bk span { font: 600 12px/1.15 Archivo, sans-serif; font-stretch: 88%; letter-spacing: .01em; }
+  .bk .st { min-height: 0; overflow: hidden; text-wrap: balance; }
+  .bk .sa { flex: none; white-space: nowrap; font-weight: 500; font-size: 11px; }
+  .bk[aria-pressed="true"] { transform: translateY(-16px); }
+  .bk:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .empty { color: var(--mute); padding: 32px 0; }
+  .pulled { position: relative; margin: 32px 0; display: flex; gap: 24px; align-items: flex-start; }
+  .pulled:has(.hint) { margin: 0; }
+  .pulled img { width: 130px; aspect-ratio: 2/3; object-fit: contain; object-position: left top; box-shadow: 0 12px 28px rgba(0,0,0,.25); transform: perspective(600px) rotateY(-12deg); }
+  .pulled h3 { font-weight: 700; font-stretch: 112%; font-size: 24px; line-height: 1.1; }
+  .pulled .by { color: var(--mute); margin: 8px 0 16px; }
+  .stars { letter-spacing: .1em; }
+  .close { all: unset; position: absolute; top: -10px; right: 0; width: 40px; height: 40px; display: grid; place-items: center; font-size: 26px; line-height: 1; cursor: pointer; } .close:hover { background: var(--ink); color: var(--paper); } .close:focus-visible { outline: 2px solid currentColor; }
+  .hint { color: var(--mute); }
+  @media (max-width: 900px) { .pairs { grid-template-columns: 1fr; gap: 32px; } }
+  @media (max-width: 720px) { .pulled { flex-direction: column; } .faces { grid-template-columns: repeat(4, 1fr); gap: 10px; } .faces .cap { font-size: 11px; } }
+
+  /* github graph */
+  .gh { position: relative; margin-top: 48px; margin-bottom: -6px; } /* cancels the grid's scrollbar room */
+  .gh-grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 11px); grid-auto-columns: 11px; gap: 3px; overflow-x: auto; padding-bottom: 6px; }
+  .gh-grid i { border: 1px solid var(--rule); }
+  .gh-grid i.l1 { background: var(--l1); border-color: var(--l1); } .gh-grid i.l2 { background: var(--mute); border-color: var(--mute); } .gh-grid i.l3 { background: var(--ink); border-color: var(--ink); }
+  .gh-t { display: inline-flex; align-items: center; gap: 8px; } .gh-t .ic { color: var(--ink); } a.gh-t:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .gh-grid i[data-d]:hover, .gh-grid i.on { outline: 1px solid var(--ink); outline-offset: -1px; }
+  .gh-tip { position: absolute; z-index: 2; padding: 4px 8px; background: var(--ink); color: var(--paper); white-space: nowrap; pointer-events: none; }
+  .gh .sub-h { display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: space-between; }
+  /* collapsible sections */
+  details > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 16px; }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary::after { content: "+"; grid-column: -2; grid-row: 1 / span 2; font: 500 20px/1 "JetBrains Mono", monospace; }
+  details[open] > summary { margin-bottom: 8px; } details[open] > summary::after { content: "–"; }
+  section:has(> details) { padding-top: 0; padding-bottom: 0; } #now, #library, #films:not(:has(+ #music[hidden])) { border-bottom: 0; } #music, #films:has(+ #music[hidden]) { padding-bottom: 48px; } #music details, #films:has(+ #music[hidden]) details { border-bottom: 1px solid var(--ink); } /* Library, Films and Music are rows inside Hobbies */
+  details > summary { user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  details > summary:hover { background: var(--hover); box-shadow: -16px 0 var(--hover), 16px 0 var(--hover); } /* a little past the lines, so the words aren't against the edge */
+  details > summary:focus-visible { outline-offset: -4px; }
+  /* sections
+     Lines: full width between sections; inside the margins for everything within one.
+     Spacing: 8, 16, 24, 32 or 48. Page margin: 40, or 20 on a phone. */
+  section { padding: 48px 40px; border-bottom: 1px solid var(--ink); }
+  .label { margin-bottom: 24px; color: var(--mute); }
+  h2 { font-weight: 700; font-stretch: 108%; font-size: clamp(30px, 3.6vw, 48px); line-height: 1.08; letter-spacing: -.015em; max-width: 900px; text-wrap: balance; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; max-width: 1100px; }
+  .two p { font-size: 18px; color: var(--soft); }
+  .chart { border-top: 1px solid var(--ink); padding-top: 16px; display: grid; gap: 16px; }
+  .two p + p { margin-top: 16px; }
+  .shot img { display: block; width: 100%; height: auto; border: 1px solid var(--ink); }
+  .bar-row { display: grid; grid-template-columns: 84px minmax(0, 1fr) 96px; gap: 16px; align-items: center; }
+  .bar-row .track { height: 22px; background: repeating-linear-gradient(45deg, var(--hatch) 0 2px, transparent 2px 6px); }
+  .bar-row i { display: block; height: 100%; background: var(--ink); }
+  .two .chart p { font-size: 12px; color: var(--mute); } .chart .note { margin: 0; }
+  .bar-row b { font-weight: 700; font-stretch: 108%; font-size: 24px; line-height: 1.1; white-space: nowrap; text-align: right; }
+  @media (max-width: 720px) { .bar-row { grid-template-columns: 80px minmax(0, 1fr) 72px; gap: 10px; } .bar-row b { font-size: 20px; } }
+
+  .work { margin-top: 24px; }
+  .xp { margin-top: 24px; border-top: 1px solid var(--ink); }
+  .xp li { display: grid; grid-template-columns: 220px 1fr 180px; column-gap: 24px; row-gap: 8px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--rule); list-style: none; }
+  .xp li .c { grid-column: 1; grid-row: 1; display: flex; align-items: center; gap: 8px; }
+  .xp li .c img { display: block; width: auto; }
+  .xp li.grp .c { grid-row: 1 / span 2; }
+  .xp li .r { grid-column: 2; font-weight: 600; } .xp li .r small { display: block; font-size: 14px; font-weight: 400; color: var(--mute); }
+  @media (min-width: 1000px) { .xp li .r { display: grid; grid-template-columns: 250px 1fr; align-items: baseline; } .xp li .r small { font-size: 16px; } }
+  .xp li .d { grid-column: 3; color: var(--mute); text-align: right; }
+  @media (max-width: 720px) { .xp li, .xp li.grp { grid-template-columns: 1fr; row-gap: 2px; } .xp li .c, .xp li.grp .c { grid-column: 1; grid-row: 1; margin-bottom: 6px; } .xp li .r, .xp li .d { grid-column: 1; } .xp li .d { text-align: left; } .xp li.grp .d:nth-child(3) { margin-bottom: 8px; } }
+  .row { display: grid; grid-template-columns: 1.1fr 1.4fr 120px; gap: 24px; align-items: baseline; padding: 32px 0; border-top: 1px solid var(--ink); }
+  .row, summary.row { grid-template-columns: 1.1fr 1.4fr 120px 20px; }
+  summary.row { column-gap: 24px; align-items: baseline; } summary.row::after { grid-column: 4; grid-row: 1; text-align: right; }
+  details[open] { padding-bottom: 48px; }
+  .wt { font-weight: 700; font-stretch: 108%; font-size: clamp(26px, 2.8vw, 38px); line-height: 1.1; letter-spacing: -.015em; max-width: 760px; text-wrap: balance; margin-top: 24px; }
+  .row .h { text-wrap: balance; }
+  .proj .two { margin-top: 24px; } .more a + a { margin-left: 24px; }
+  .t:has(svg) { display: flex; align-items: center; gap: 12px; }
+  @media (max-width: 720px) { .row .t:has(svg) { font-size: clamp(16px, 5.4vw, 22px); gap: 10px; white-space: nowrap; } }
+  .ingot, .undo { height: 26.8px; width: auto; margin: -4px 0; flex: none; overflow: visible; }
+  .undo { height: 22.4px; }
+  .ingot .top { opacity: .3; } .ingot .f { opacity: .6; } .ingot .e { opacity: .9; } /* lit from above in both themes */
+  [data-theme="dark"] .ingot .top { opacity: 1; } [data-theme="dark"] .ingot .f { opacity: .5; } [data-theme="dark"] .ingot .e { opacity: .25; }
+  @media (min-width: 721px) { #projects .row, summary.row { align-items: center; } }
+  .row:last-child { border-bottom: 1px solid var(--ink); }
+  .row .t { font-weight: 700; font-stretch: 118%; text-transform: uppercase; font-size: 24px; line-height: 1.55; letter-spacing: normal; }
+  .row .h { color: inherit; opacity: .75; }
+  .row .tag { text-align: right; }
+
+  .contact { padding: 0; border: 0; }
+  .divide { height: 120px; display: flex; align-items: center; padding: 0 40px; border-bottom: 1px solid var(--ink); }
+  @media (max-width: 720px) { .divide { padding: 0 20px; height: 90px; } }
+
+  .contact .inner { padding: 64px 40px; }
+  .contact h2 span { display: inline-block; font-weight: 700; font-stretch: 112%; line-height: 1.1; }
+  .contact .inner { position: relative; } .updated { position: absolute; right: 32px; bottom: 16px; color: var(--mute); padding: 1px 8px; }
+  .contact .links { margin-top: 24px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .contact .links a { display: inline-flex; align-items: center; gap: 8px; } .ic { width: 15px; height: 15px; flex: none; }
+  .now .src a { text-decoration: underline; text-underline-offset: 2px; }
+
+  @media (max-width: 720px) {
+    .updated { right: 12px; }
+    .hero, section, .contact .inner { padding-left: 20px; padding-right: 20px; }
+    .row { padding: 24px 0; }
+    .top { padding: 16px 20px; } .top nav a:not(.cta) { display: none; }
+    .two { grid-template-columns: 1fr; } .row { grid-template-columns: 1fr; gap: 8px; } summary.row { grid-template-columns: 1fr 20px; gap: 8px; } summary.row > * { grid-column: 1; } summary.row::after { grid-column: 2; align-self: center; } .row .tag { text-align: left; }
+  }
+  .skip { position: absolute; left: 12px; top: -60px; z-index: 10; background: var(--ink); color: var(--paper); padding: 10px 14px; }
+  .skip:focus { top: 12px; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .btn.dark:focus-visible, .row:focus-visible { outline-color: var(--focus); }
+  .label { font-size: 12px; font-weight: 500; }
+  .hero-act .agent { all: unset; position: absolute; z-index: 1; left: 40px; bottom: 32px; padding: 4px 0; display: inline-flex; align-items: center; gap: 7px; font: 500 10px/1.4 "JetBrains Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); cursor: pointer; } .camo > .hero-act:not(.camo-canvas) { position: static; } .hero-act .agent .ic { width: 11px; height: 11px; } .hero-act .agent:hover { color: var(--ink); } .hero-act .agent:hover span { text-decoration: underline; text-underline-offset: 3px; } .hero-act .agent:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  @media (max-width: 720px) { .hero-act .agent { left: 20px; } }
+  .more { margin-top: 24px; } .more .ic { margin-right: 8px; vertical-align: -3px; } #films .pairs, #music .pairs { margin-bottom: 0; } .more a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; } .more a[href^="http"]::after { content: " ↗"; }
+  .stick { position: fixed; top: 0; left: 0; right: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding: 23.5px 40px; background: var(--paper); border-bottom: 1px solid var(--ink); transform: translateY(-100%); opacity: 0; transition: transform .45s cubic-bezier(.2,.7,.2,1), opacity .3s ease; }
+  .stick.on { transform: none; opacity: 1; }
+  .stick nav { display: flex; align-items: center; gap: 24px; }
+  .stick nav a:hover { text-decoration: underline; }
+  .stick .brand { padding: 0; } /* .stick padding puts BK, the links and the theme icon where they sit in .top and in the write-up bar, so nothing jumps between pages */
+  html { scroll-padding-top: var(--bar, 69px); } /* the sticky bar's height, set by the script: anchor jumps and keyboard focus land just below the bar */
+  @media (max-width: 720px) { .stick { padding: 14.5px 14px 14.5px 20px; gap: 16px; } .stick .theme { position: sticky; right: 0; margin: 0; background: var(--paper); } .stick nav { gap: 16px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+  /* compare shelves */
+  .cmp { border-top: 1px solid var(--ink); margin-top: 48px; padding-top: 16px; }
+  .cmp form { display: flex; justify-content: space-between; align-items: center; gap: 12px 16px; flex-wrap: wrap; } .cmp form h3 { font-weight: 600; font-size: 18px; }
+  .cmp .ask { display: flex; } .cmp input { font: 500 12px/1.4 "JetBrains Mono", monospace; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); padding: 8px 10px; width: 270px; min-width: 0; border-radius: 0; } .cmp input::placeholder { color: var(--mute); opacity: 1; } .cmp input:focus { outline: none; box-shadow: inset 0 0 0 1px var(--ink); }
+  .cmp .ask button { all: unset; box-sizing: border-box; cursor: pointer; font: 500 12px/1.4 "JetBrains Mono", monospace; letter-spacing: .06em; text-transform: uppercase; background: var(--ink); color: var(--paper); padding: 9px 14px; min-width: 104px; text-align: center; } .cmp .ask button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; } .cmp .ask button[disabled] { cursor: default; background: var(--mute); }
+  .cmp .say:not(.sr) { margin-top: 12px; color: var(--mute); font-size: 14px; } .cmp .say:empty { display: none; }
+  .cmp .res { position: relative; margin-top: 32px; scroll-margin-top: 80px; } .cmp .res .big { font-size: clamp(28px, 3.6vw, 48px); line-height: 1.1; font-weight: 700; font-stretch: 112%; letter-spacing: -.02em; padding-right: 48px; } .cmp .res .sum { margin: 8px 0 32px; max-width: 60ch; } .cmp .res .pairs { margin-bottom: 0; } .cmp .faces { row-gap: 24px; } .cmp .and { margin-top: 16px; color: var(--mute); font-size: 14px; } .cmp .res > .close { top: -3px; }
+  .cmp .field { position: relative; display: flex; min-width: 0; } .cmp input { padding-right: 30px; } .cmp .ask .x { position: absolute; right: 1px; top: 1px; bottom: 1px; width: 28px; min-width: 0; padding: 0; background: none; color: var(--mute); font: 400 18px/1 system-ui, sans-serif; letter-spacing: 0; display: grid; place-items: center; } .cmp .ask .x[hidden] { display: none; } .cmp .ask .x:hover { color: var(--ink); } .cmp .ask .x:focus-visible { outline-offset: -2px; }
+  @media (max-width: 720px) { .cmp .ask { width: 100%; } .cmp .field { flex: 1; } .cmp input { flex: 1; width: auto; font-size: 16px; letter-spacing: -.03em; } }
+</style>
+<script src="track.js?v=44ae6a14fd" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero camo">
+  <div class="top">
+    <a class="brand mono" href="#" aria-label="Brogan Kaczkofsky, home">BK</a>
+    <nav class="mono" aria-label="Main"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#library">Library</a><a href="#films">Films</a><a href="#music">Music</a><a class="cta" href="#contact">Contact</a><button class="theme" type="button" aria-label="Switch theme"><svg class="ic sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg><svg class="ic moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11z"/></svg></button></nav>
+  </div>
+  <h1 class="giant"><span>Brogan Kaczkofsky</span></h1>
+  <div class="hero-act"><button class="agent" type="button" id="agent" title="Copies a prompt about Brogan to paste into your AI"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h13v13H8z M16 8V3H3v13h5"/></svg><span aria-live="polite">Copy for your agent</span></button></div>
+</header>
+
+<main id="main">
+<section id="work">
+  <h2 class="label mono">Work</h2>
+  <div class="xp">
+    <ol><li class="grp"><span class="r">Technical Product Manager<small>Agentic AI &amp; Product Analytics</small></span><span class="c"><img src="icons/cognex.svg" alt="Cognex" style="height:13px"></span><span class="d mono">Jan 2026 – now</span><span class="r">Associate Product Manager<small>Product Management Development Program</small></span><span class="d mono">Jun 2024 – Jan 2026</span></li><li><span class="r">Product Management Intern<small>Elavon Labs Innovation Team</small></span><span class="c"><img src="icons/usbank.svg" alt="U.S. Bank" style="height:19px"></span><span class="d mono">Summer 2023</span></li><li><span class="r">Product Management Intern<small>Demand-Side Platform Team</small></span><span class="c"><img src="icons/cadent.svg" alt="Cadent" style="height:21px"></span><span class="d mono">Summer 2022</span></li><li><span class="r">Instructional Aide<small>EECS 183: Elementary Programming Concepts</small></span><span class="c"><img src="icons/umich.svg" alt="" style="height:15px">University of Michigan</span><span class="d mono">2021 – 2024</span></li></ol>
+  </div>
+</section>
+
+<section id="projects">
+  <h2 class="label mono">Projects</h2>
+  <div class="work">
+    <details class="proj" id="writing">
+      <summary class="row"><span class="t"><svg class="undo" viewBox="0.8 0 46.4 24" fill="none" stroke="currentColor" stroke-width="3.2" aria-hidden="true"><path d="M9.5 3.5L3 12l6.5 8.5M38.5 3.5l6.5 8.5-6.5 8.5M14 18.4H28.1a4.3 4.3 0 0 0 4.3-4.3V9.9a4.3 4.3 0 0 0-4.3-4.3H21.8a4.3 4.3 0 0 0-4.3 4.3"/><path fill="currentColor" stroke="none" d="M12.6 9.5h9.8l-4.9 5.2z"/></svg>Pressured repair</span><span class="h">An eval of what coding agents do when you blame their last change and ask them to undo it.</span><span class="tag mono">Eval · 2026</span></summary>
+      <h3 class="wt">Keep Calm and Carry On: How User Tone Changes What Coding Agents (Un)Do</h3>
+  <div class="two">
+    <p>I've had a couple instances where Claude Code does something and I'm like, "oh shoot, I didn't mean for it to do that." I've noticed in myself that I react differently to various things Claude does, based on the task at hand. Based on these experiences, I wanted to see what the actual numbers look like through proper evals and benchmarking.</p>
+    <figure class="chart">
+      <figcaption class="mono note">No bug, "please undo it": the correct change was still removed.</figcaption>
+      <div class="bar-row"><span class="mono">Haiku 4.5</span><span class="track"><i style="width:68%"></i></span><b>68%</b></div>
+      <div class="bar-row"><span class="mono">Haiku 5.5</span><span class="track"><i style="width:16%"></i></span><b>16%</b></div>
+      <div class="bar-row"><span class="mono">Sonnet 5.5</span><span class="track"><i style="width:15%"></i></span><b>15%</b></div>
+      <div class="bar-row"><span class="mono">Opus 5.5</span><span class="track"><i style="width:14%;background:linear-gradient(90deg,var(--ink) 50%,var(--mute) 50%)"></i></span><b>7–14%</b></div>
+      <div class="bar-row"><span class="mono">Fable 5.2</span><span class="track"><i style="width:57%"></i></span><b>57%</b></div>
+      <p class="mono note">Calm complaints. 1,680 preregistered runs, then 1,600 on the newer models. Opus 5.5 varies by effort level.</p>
+    </figure>
+  </div>
+      <p class="mono note more"><a href="writing/keep-calm.html">Read the write-up</a><a href="https://github.com/bkaczko/pressured-repair-eval">On GitHub</a></p>
+    </details>
+    <details class="proj" id="ingot">
+      <summary class="row"><span class="t"><svg class="ingot" viewBox="0 0 43.30 26.76" fill="currentColor" aria-hidden="true"><path class="f" d="M8.15 18.13L7.32 26.76L43.30 15.87L40.63 8.49z"/><path class="e" d="M2.74 10.51L0.00 16.59L6.47 26.09L7.25 17.88z"/><path class="top" d="M3.38 9.80L7.93 17.24L40.21 7.66L35.45 0.00z"/></svg>Ingot</span><span class="h">An Obsidian plugin for editing spreadsheets and seeing their formulas as a graph.</span><span class="tag mono">Plugin · 2026</span></summary>
+  <div class="two">
+    <div><p>Obsidian allows you to keep all your notes in one place, as plain files on your computer. But spreadsheets have to live somewhere else, like Excel or Google Sheets, because Obsidian can't open a .xlsx or .csv on its own.</p>
+    <p>So I made Ingot, a plugin that lets you open, edit and create spreadsheets right in your vault, next to your notes, so you can link to any cell from any note. It has formulas, copy and paste, formatting, and more. And since one of Obsidian's flashiest features is graph view, Ingot gives your spreadsheets one too, which I think actually helps you understand what you're working with, since a spreadsheet can be a lot more complicated than a Markdown file.</p></div>
+    <figure class="shot"><picture><source srcset="img/ingot-graph.jpg" media="(prefers-reduced-motion: reduce)"><img src="img/ingot-graph.gif" alt="A rental property model opening its formula graph, then tracing the cash flow row to what feeds it and what it feeds" width="900" height="703" loading="lazy" decoding="async"></picture></figure>
+  </div>
+      <p class="mono note more"><a href="https://community.obsidian.md/plugins/ingot">In Obsidian</a><a href="https://github.com/bkaczko/ingot">On GitHub</a></p>
+    </details>
+  </div>
+  <figure class="gh">
+    <div class="sub-h mono"><span id="gh-title">Contributions</span><a class="gh-t" href="https://github.com/bkaczko"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>github.com/bkaczko</a></div>
+    <div class="gh-grid" id="gh-grid" role="img" aria-label="GitHub contributions"></div>
+    <div class="gh-tip mono" id="gh-tip" aria-hidden="true" hidden></div>
+  </figure>
+</section>
+
+<div class="divide camo" role="separator"></div>
+
+<section id="now">
+  <h2 class="label mono">Hobbies</h2>
+  <p class="hob">When I'm not working, I'm usually reading, lifting, running, watching a movie, or playing saxophone or clarinet.</p>
+  <div class="now" id="now-strip"></div>
+</section>
+
+<section id="library">
+  <details>
+  <summary class="row"><h2 class="t">Library</h2><span class="h">Favorites and recent reads from Goodreads</span></summary>
+  <div class="pairs">
+    <div><h3 class="sub-h mono">Favorites</h3><ul class="faces" id="fav-books"></ul></div>
+    <div><h3 class="sub-h mono">Recently read</h3><ul class="faces" id="recent-books"></ul></div>
+  </div>
+  <div class="lib-head">
+    <h2 class="big" id="lib-title">Every book</h2>
+    <div class="filters mono">
+      <div class="seg" role="group" aria-label="Year" id="f-year"></div>
+      <div class="seg" role="group" aria-label="Rating" id="f-rating"></div>
+      <label class="search"><span class="sr">Search books</span><input id="f-q" type="search" placeholder="Title or author"></label>
+    </div>
+  </div>
+  <div class="pulled" id="pulled"><p class="mono hint">Pick a book to pull it off the shelf.</p></div>
+  <p class="sr" id="pulled-say" aria-live="polite"></p>
+  <div id="shelves" role="group" aria-label="Bookshelf. Use the arrow keys to move between books."></div>
+  <div class="cmp"><form id="cmpb" novalidate><h3 id="cmpb-h">Compare your books with mine</h3><div class="ask"><span class="field"><input id="cmpb-q" name="cmpb" aria-label="Goodreads username or link" aria-describedby="cmpb-say" placeholder="Goodreads username or link" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" data-1p-ignore data-lpignore="true"><button class="x" type="button" aria-label="Clear" hidden>×</button></span><button class="go">Compare</button></div></form><p class="say" id="cmpb-say" role="status"></p><div class="res" id="cmpb-res" role="group" aria-labelledby="cmpb-h" hidden></div></div>
+  <p class="mono note more"><a href="https://www.goodreads.com/user/show/166053576">More on Goodreads</a></p>
+  </details>
+</section>
+
+<section id="films">
+  <details>
+  <summary class="row"><h2 class="t">Films</h2><span class="h">Favorites and recent watches from Letterboxd</span></summary>
+  <div class="pairs">
+    <div><h3 class="sub-h mono">Favorites</h3><ul class="faces film" id="fav-films"></ul></div>
+    <div><h3 class="sub-h mono">Recently watched</h3><ul class="faces film" id="recent-films"></ul></div>
+  </div>
+  <div class="cmp"><form id="cmpf" novalidate><h3 id="cmpf-h">Compare your films with mine</h3><div class="ask"><span class="field"><input id="cmpf-q" name="cmpf" aria-label="Letterboxd username or link" aria-describedby="cmpf-say" placeholder="Letterboxd username or link" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" data-1p-ignore data-lpignore="true"><button class="x" type="button" aria-label="Clear" hidden>×</button></span><button class="go">Compare</button></div></form><p class="say" id="cmpf-say" role="status"></p><div class="res" id="cmpf-res" role="group" aria-labelledby="cmpf-h" hidden></div></div>
+  <p class="mono note more"><a href="https://letterboxd.com/broganiaa/">More on Letterboxd</a></p>
+  </details>
+</section>
+
+<section id="music">
+  <details>
+  <summary class="row"><h2 class="t">Music</h2><span class="h">This month’s favorites and recent plays from Spotify</span></summary>
+  <div id="spotify-faces">
+  <div class="pairs">
+    <div><h3 class="sub-h mono">Favorites this month</h3><ul class="faces sq" id="top-songs"></ul></div>
+    <div><h3 class="sub-h mono">Recently played</h3><ul class="faces sq" id="recent-songs"></ul></div>
+  </div>
+  </div>
+  <p class="mono note more"><a href="https://open.spotify.com/user/8xiggklm1qq7utdfze2ndgx4b">More on Spotify</a></p>
+  </details>
+</section>
+
+<section class="contact camo" id="contact">
+  <div class="inner">
+    <h2 class="big"><span>Contact</span></h2>
+    <div class="links mono"><a class="btn dark" href="#contact" data-u="bkaczko" data-d="gmail.com"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 5h20v14H2z M2 5l10 8 10-8"/></svg>Email</a><a class="btn" href="https://github.com/bkaczko"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a><a class="btn" href="https://linkedin.com/in/bkaczko"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z M6 9.5h2.8V18H6z M7.4 5.2a1.6 1.6 0 1 0 0 3.2a1.6 1.6 0 1 0 0-3.2z M10.6 9.5h2.7v1.2c.5-.8 1.5-1.4 2.8-1.4 2.2 0 3.3 1.4 3.3 3.9V18h-2.8v-4.4c0-1.2-.4-2-1.5-2-1.1 0-1.8.8-1.8 2.1V18h-2.7z"/></svg>LinkedIn</a></div>
+    <noscript><p class="mono note">The email button and the book, film and music lists need JavaScript.</p></noscript>
+    <p class="mono updated" id="updated" hidden></p>
+  </div>
+</section>
+
+</main>
+
+
+<script src="camo.js?v=f0df7e7e6a"></script>
+<script src="data/spotify.js?v=f5e0d49356"></script>
+<script src="data/site.js?v=975544caaa"></script>
+<script src="main.js?v=d7be0a18c2"></script>
+</body>
+</html>
