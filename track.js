@@ -1,11 +1,9 @@
 // Anonymous usage events: which pages and features get used, and for how long.
 // No cookies, no IP addresses, nothing typed into forms. A random id lives only for the browser tab's session.
-// Events go to the site's own Cloudflare helper. Visit any page with ?notrack=1 to stop counting this browser (?notrack=0 undoes it).
+// Events go to the site's own Cloudflare helper.
 (() => {
   const END = 'https://bkaczko-compare.bkaczko.workers.dev/e', q = new URLSearchParams(location.search);
-  try { if (q.has('notrack')) q.get('notrack') === '0' ? localStorage.removeItem('notrack') : localStorage.setItem('notrack', '1'); } catch {}
-  let off = false; try { off = !!localStorage.getItem('notrack'); } catch {}
-  if (off || !/^((www\.)?bkaczko\.com|localhost)$/.test(location.hostname)) { window.track = () => {}; return; }
+  if (!/^((www\.)?bkaczko\.com|localhost)$/.test(location.hostname)) { window.track = () => {}; return; }
   let sid; try { sid = sessionStorage.getItem('sid') || Math.random().toString(36).slice(2, 10); sessionStorage.setItem('sid', sid); } catch { sid = Math.random().toString(36).slice(2, 10); }
   const page = location.pathname.replace(/index\.html$/, '') || '/', pv = Math.random().toString(36).slice(2, 8); // pv: this one page load
   const send = (type, data = {}) => { const body = JSON.stringify({ sid, type, page, data, w: innerWidth, dark: document.documentElement.dataset.theme === 'dark' ? 1 : 0, dev: location.hostname === 'localhost' ? 1 : 0 });
