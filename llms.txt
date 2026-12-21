@@ -1,6 +1,6 @@
 # Brogan Kaczkofsky
 
-> Technical Product Manager at Cognex. Personal site, updated Dec 20, 2026.
+> Technical Product Manager at Cognex. Personal site, updated Dec 21, 2026.
 
 ## Work
 
@@ -24,7 +24,7 @@
 - Books, current list: https://www.goodreads.com/user/show/166053576
 - Favorite books: The Last of the Wine by Mary Renault (5/5); Stoner by John Williams (5/5); American Psycho by Bret Easton Ellis (5/5); Neuromancer by William Gibson (5/5)
 - Recently watched: The Hunger Games: Sunrise on the Reaping (2026), 3/5, Dec 14, 2026; The Hunger Games: The Ballad of Songbirds & Snakes (2023), 3/5, Dec 8, 2026; King of Moab (2025), 3/5, Dec 5, 2026; 1917 (2019), 4/5, Nov 27, 2026; HIM (2025), 3/5, Nov 26, 2026
-- GitHub: 198 contributions in the past year
+- GitHub: 201 contributions in the past year
 
 ## Links
 
