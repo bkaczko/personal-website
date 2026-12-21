@@ -160,8 +160,8 @@ PAGE = '''<!doctype html>
 <meta property="og:image:alt" content="Brogan Kaczkofsky, on a triangle pattern">
 <meta property="og:site_name" content="Brogan Kaczkofsky">
 <meta name="twitter:image" content="https://bkaczko.com/icons/preview.jpg">
-<meta property="og:url" content="https://bkaczko.com/writing/keep-calm.html">
-<link rel="canonical" href="https://bkaczko.com/writing/keep-calm.html">
+<meta property="og:url" content="https://bkaczko.com/writing/pressured-repair">
+<link rel="canonical" href="https://bkaczko.com/writing/pressured-repair">
 <meta name="theme-color" content="#fcf6e9">
 <script src="../theme.js?v=1"></script>
 <noscript><style>.theme {{ display: none; }}</style></noscript>
@@ -237,7 +237,7 @@ def read_mins(body):
     return max(1, round(len(re.sub(r'<[^>]+>', ' ', prose).split()) / 230))
 
 
-def main(name='keep-calm', date='Dec 2026'):
+def main(name='pressured-repair', date='Dec 2026'):
     title, body = convert(open(os.path.join(ROOT, 'writing', f'{name}.md')).read())
     logo = open(os.path.join(ROOT, 'icons', 'pressured-repair.svg')).read().strip().replace('<svg ', '<svg aria-hidden="true" ', 1)
     open(os.path.join(ROOT, 'writing', f'{name}.html'), 'w').write(PAGE.format(title=html.escape(title), date=date, mins=read_mins(body), body=body, logo=logo))

@@ -1,6 +1,10 @@
 # Local preview server that never lets the browser cache, so edits always show up on reload.
-import functools, http.server, sys
+import functools, http.server, os, sys
 class NoCache(http.server.SimpleHTTPRequestHandler):
+    # Like GitHub Pages, /writing/x serves writing/x.html.
+    def translate_path(self, path):
+        p = super().translate_path(path)
+        return p + '.html' if not os.path.exists(p) and os.path.isfile(p + '.html') else p
     def end_headers(self):
         self.send_header('Cache-Control', 'no-store')
         super().end_headers()

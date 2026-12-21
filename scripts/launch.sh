@@ -15,7 +15,7 @@ AUTHOR="Brogan Kaczkofsky <356258065+bkaczko@users.noreply.github.com>"
 case "${1:-}" in
 prep)
   [ -n "${2:-}" ] || { echo 'give the go-live date, e.g. "Dec 16, 2026"'; exit 1; }
-  python3 scripts/build_writeup.py keep-calm "$2"
+  python3 scripts/build_writeup.py pressured-repair "$2"
   python3 scripts/build_llms.py
   python3 scripts/stamp.py
   chk=$(python3 scripts/live_check.py http://127.0.0.1:8765) && echo "preview check: ALL PASS" || { echo "$chk" | grep -i fail; echo "preview check FAILED (is the preview running?)"; exit 1; }

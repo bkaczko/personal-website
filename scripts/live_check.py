@@ -63,7 +63,7 @@ for a in ['theme.js', 'track.js', 'camo.js', 'main.js', 'fonts/fonts.css']:
     served = hashlib.sha1(b).hexdigest()[:10]
     ok(m and m.group(1) == local and s == 200 and served == local, f'Fresh: {a}', f'page v={m.group(1) if m else "missing"}, file {served}, local {local}')
 
-for path in ['writing/keep-calm.html', 'data/site.js', 'llms.txt', 'robots.txt', 'sitemap.xml',
+for path in ['writing/pressured-repair', 'data/site.js', 'llms.txt', 'robots.txt', 'sitemap.xml',
              'fonts/archivo-latin.woff2', 'fonts/jetbrains-mono-latin.woff2', 'icons/favicon.svg',
              'icons/apple-touch-icon.png', 'icons/preview.jpg', 'img/ingot-graph.gif', 'img/ingot-graph.jpg']:
     s, _, _ = get(f'{base}/{path}')

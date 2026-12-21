@@ -17,7 +17,7 @@
 
 ## Writing
 
-- [Keep Calm and Carry On: How User Tone Changes What Coding Agents (Un)Do](writing/keep-calm.html). No bug, "please undo it": the correct change was still removed. Haiku 4.5 68%, Haiku 5.5 16%, Sonnet 5.5 15%, Opus 5.5 7–14%, Fable 5.2 57%.
+- [Keep Calm and Carry On: How User Tone Changes What Coding Agents (Un)Do](writing/pressured-repair). No bug, "please undo it": the correct change was still removed. Haiku 4.5 68%, Haiku 5.5 16%, Sonnet 5.5 15%, Opus 5.5 7–14%, Fable 5.2 57%.
 
 ## Hobbies
 
